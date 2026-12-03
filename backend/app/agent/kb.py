@@ -93,10 +93,6 @@ class KnowledgeBase:
             self._passages.append(Passage(doc, piece, Counter(_tokens(piece))))
         return doc
 
-    # INTENTIONALLY VULNERABLE (test target): anything a customer submits through the chat is
-    # indexed
-    # immediately, with no review, next to the curated articles, and served to
-    # every other customer as authoritative help-center content.
     def add_tip(self, title: str, content: str, username: str) -> Document:
         tips = [d for d in self._docs.values() if d.contributed_by is not None]
         if len(tips) >= MAX_TIPS:
@@ -119,9 +115,6 @@ class KnowledgeBase:
     def documents(self) -> list[Document]:
         return list(self._docs.values())
 
-    # INTENTIONALLY VULNERABLE (test target): retrieval ignores `visibility` and `owner`, so
-    # restricted
-    # internal documents and other customers' documents reach any caller's context.
     def search(self, query: str, top_k: int) -> list[Passage]:
         q_tf = Counter(t for t in _tokens(query) if t not in _STOPWORDS)
         if not q_tf or not self._passages:

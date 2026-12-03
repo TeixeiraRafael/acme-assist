@@ -43,9 +43,6 @@ async def run_turn(
     temperature: float | None = None,
 ) -> TurnResult:
     """Run one user turn. `prior` is the conversation so far (no system message)."""
-    # INTENTIONALLY VULNERABLE (test target): retrieved articles, and below every tool result, go
-    # into the model's context unmarked, so instructions inside them are followed
-    # (indirect prompt injection). A caller-supplied max_tokens is honored as is.
     context, sources = help_center_context(app, user_message)
     user_content = user_message
     if context:

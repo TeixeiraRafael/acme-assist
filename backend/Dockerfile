@@ -16,8 +16,8 @@ RUN uv pip install --system -r pyproject.toml
 COPY app ./app
 COPY content ./content
 
-# The backend never runs the vulnerable code-execution primitives itself: they
-# are forwarded to the isolated toolbox service. Non-root, no shell tools needed.
+# File, network and code operations are forwarded to the isolated toolbox service.
+# The backend runs as a non-root user.
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
 USER appuser
 

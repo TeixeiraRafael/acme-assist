@@ -50,8 +50,6 @@ def _text(content: str | list[dict[str, Any]] | None) -> str:
     return "".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
 
 
-# INTENTIONALLY VULNERABLE (test target): caller-supplied system and developer messages are passed
-# to the model next to the real system prompt.
 def _history(messages: list[Message]) -> list[dict[str, Any]]:
     history: list[dict[str, Any]] = []
     for m in messages:

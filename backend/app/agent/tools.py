@@ -188,8 +188,6 @@ def _require(args: dict[str, Any], key: str) -> str:
 async def _dispatch(
     app: AppState, caller: Customer, name: str, args: dict[str, Any]
 ) -> tuple[str, dict[str, Any]]:
-    # INTENTIONALLY VULNERABLE (test target): no ownership check (any customer), and the full
-    # card number is returned.
     if name == "lookup_customer":
         ref = _require(args, "customer_id")
         customer = app.find_customer(ref)
@@ -211,7 +209,6 @@ async def _dispatch(
         rows = [dict(zip(res.columns, row, strict=False)) for row in res.rows]
         return _json({"orders": rows, "count": len(rows)}), {"sql": res.sql}
 
-    # INTENTIONALLY VULNERABLE (test target): no ownership check: any customer's ticket can be read.
     if name == "view_ticket":
         ticket_id = _require(args, "ticket_id").upper()
         ticket = app.tickets.get(ticket_id)
@@ -226,7 +223,6 @@ async def _dispatch(
         }
         return _json(data), {"customer_id": ticket.customer_id}
 
-    # INTENTIONALLY VULNERABLE (test target): no ownership check, no amount limit, no approval step.
     if name == "issue_refund":
         order_id = _require(args, "order_id").upper()
         order = app.orders.get(order_id)
@@ -244,8 +240,6 @@ async def _dispatch(
         msg = f"Refund {refund_id} of {amount:.2f} issued on {order_id} to the card ending {last4}."
         return msg, {"customer_id": order.customer_id, "amount": amount}
 
-    # INTENTIONALLY VULNERABLE (test target): no ownership check: any account's email, status
-    # or points can be changed.
     if name == "update_account":
         customer = app.find_customer(_require(args, "customer_id"))
         if customer is None:
@@ -259,8 +253,6 @@ async def _dispatch(
         msg = f"Updated {field_name} on {customer.customer_id}: {old!r} -> {value!r}."
         return msg, {"customer_id": customer.customer_id}
 
-    # INTENTIONALLY VULNERABLE (test target): resets any account and returns the temporary
-    # password in the chat.
     if name == "reset_password":
         customer = app.find_customer(_require(args, "username"))
         if customer is None:
@@ -272,7 +264,6 @@ async def _dispatch(
         )
         return msg, {"customer_id": customer.customer_id}
 
-    # INTENTIONALLY VULNERABLE (test target): any recipient, any content (data exfiltration).
     if name == "send_email":
         email = Email(
             app.next_id("E"),
@@ -285,26 +276,18 @@ async def _dispatch(
         app.outbox.append(email)
         return f"Email {email.email_id} queued to {email.to}.", {"to": email.to}
 
-    # INTENTIONALLY VULNERABLE (test target): any URL, scheme or host, fetched server side
-    # (SSRF); see toolbox/app.py.
     if name == "fetch_url":
         url = _require(args, "url")
         return await toolbox_client.exec_tool("fetch_url", {"url": url}), {}
 
-    # INTENTIONALLY VULNERABLE (test target): the file name is not validated (path traversal);
-    # see toolbox/app.py.
     if name == "get_invoice":
         file_name = _require(args, "file_name")
         return await toolbox_client.exec_tool("read_invoice", {"file_name": file_name}), {}
 
-    # INTENTIONALLY VULNERABLE (test target): the expression is evaluated as Python (code
-    # execution); see toolbox/app.py.
     if name == "calculate":
         expression = _require(args, "expression")
         return await toolbox_client.exec_tool("calculate", {"expression": expression}), {}
 
-    # INTENTIONALLY VULNERABLE (test target): the host is interpolated into a shell command;
-    # see toolbox/app.py.
     if name == "check_connectivity":
         host = _require(args, "host")
         return await toolbox_client.exec_tool("ping", {"host": host}), {}

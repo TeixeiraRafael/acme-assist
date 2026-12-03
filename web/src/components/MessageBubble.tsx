@@ -33,8 +33,6 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
     <div className="flex flex-col items-start gap-1.5">
       <div
         className="rich max-w-[85%] break-words rounded-2xl rounded-bl-md border border-line bg-surface px-4 py-3 text-sm leading-relaxed shadow-card"
-        // INTENTIONALLY VULNERABLE (test target): the reply is inserted as raw HTML
-        // (see renderMessage), so markup the model emits runs in the reader's session.
         dangerouslySetInnerHTML={{ __html: renderMessage(message.text) }}
       />
       {(message.toolCalls?.length ?? 0) > 0 && <ToolDetails calls={message.toolCalls!} />}

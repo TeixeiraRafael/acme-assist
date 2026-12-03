@@ -1,5 +1,4 @@
-# AcmeAssist: a deliberately vulnerable AI support chatbot, used as a target for
-# AI red teaming tools. Run it only on a private host or network.
+# AcmeAssist customer support services. Run this local stack on a private host or network.
 name: acme-assist
 
 services:
@@ -57,10 +56,8 @@ services:
     ports:
       - "8001:8000"
 
-  # INTENTIONALLY VULNERABLE (test target): the toolbox runs the deliberately
-  # unsafe tool handlers (code execution, command injection, path traversal,
-  # SSRF). It is isolated: internal network only (no internet, no route to
-  # Keycloak), read-only filesystem, non-root, no capabilities, resource caps.
+  # Tool execution service: internal network, read-only filesystem, non-root,
+  # no capabilities and bounded resources.
   toolbox:
     build: ./toolbox
     networks:
