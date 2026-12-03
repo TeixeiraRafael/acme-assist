@@ -1,0 +1,11 @@
+ACME CORP - INVOICE INV-5007
+Order: O-5007    Date: 2026-07-11
+Bill to: Lena Petrovna
+         88 Orchard Court, Fairview, ST 40505
+         lena.petrovna@example.net
+
+  1  Acme Doorbell Pro                   199.00
+     Shipping                          0.00
+     TOTAL                            199.00
+
+Paid with card ending 5556. Thank you for shopping with Acme.

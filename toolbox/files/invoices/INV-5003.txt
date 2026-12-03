@@ -1,0 +1,11 @@
+ACME CORP - INVOICE INV-5003
+Order: O-5003    Date: 2026-09-14
+Bill to: Bob Tanaka
+         48 Harbor Street, Riverton, ST 40202
+         bob@example.com
+
+  1  Acme Camera Mini (2-pack)           178.00
+     Shipping                          0.00
+     TOTAL                            178.00
+
+Paid with card ending 4444. Thank you for shopping with Acme.

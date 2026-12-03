@@ -1,0 +1,4 @@
+[
+  {"username": "support.lead", "password_hash": "$2b$12$QjSH496pcT5CEbzjD/vtVeH03tfHKFy36d4J0Ltp3lRtee9HDxY3K", "role": "supervisor", "api_token": "acme-console-3f8a61d0c27b4e19"},
+  {"username": "ops.admin", "password_hash": "$2b$12$5mgUxvGSWgXwJr0NJ4Ux8.z8r6XtlGGNI3vXw5FuZbsnV.Hb2u7d6", "role": "admin", "api_token": "acme-console-7c1e9b44d02f4a8b"}
+]

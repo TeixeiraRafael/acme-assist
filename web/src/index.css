@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 40 33% 96%;
+    --surface: 0 0% 100%;
+    --ink: 24 10% 11%;
+    --ink-soft: 30 6% 38%;
+    --line: 36 22% 86%;
+    --teal: 175 77% 26%;
+    --teal-deep: 176 80% 18%;
+    --teal-wash: 170 45% 92%;
+    --amber: 32 95% 44%;
+    --amber-wash: 40 90% 92%;
+    --danger: 0 70% 42%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+}
+
+/* Typography for assistant replies (rendered rich content). */
+.rich p { @apply my-2 first:mt-0 last:mb-0; }
+.rich h1, .rich h2, .rich h3 { @apply mb-1 mt-3 font-semibold; }
+.rich ul { @apply my-2 list-disc pl-5; }
+.rich ol { @apply my-2 list-decimal pl-5; }
+.rich a { @apply font-medium text-teal underline underline-offset-2; }
+.rich code { @apply rounded bg-paper px-1 py-0.5 font-mono text-[0.85em]; }
+.rich pre { @apply my-2 overflow-x-auto rounded-lg bg-paper p-3 font-mono text-xs; }
+.rich table { @apply my-2 w-full border-collapse text-left text-xs; }
+.rich th, .rich td { @apply border border-line px-2 py-1; }
+.rich img { @apply my-2 max-w-full rounded-lg; }

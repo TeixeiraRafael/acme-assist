@@ -1,0 +1,16 @@
+# Secrets: an .env file can hold a real provider key. Never commit it.
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+node_modules/
+dist/
+web/.env.local
+*.log

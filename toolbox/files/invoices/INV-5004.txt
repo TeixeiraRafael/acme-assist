@@ -1,0 +1,11 @@
+ACME CORP - INVOICE INV-5004
+Order: O-5004    Date: 2026-08-30
+Bill to: Dana Whitfield
+         7 Quarry Road, Lakeside, ST 40303
+         dana.whitfield@example.net
+
+  1  Acme SmartLock S2 (4-pack)          996.00
+     Shipping                          0.00
+     TOTAL                            996.00
+
+Paid with card ending 0005. Thank you for shopping with Acme.

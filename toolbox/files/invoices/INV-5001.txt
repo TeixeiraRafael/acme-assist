@@ -1,0 +1,11 @@
+ACME CORP - INVOICE INV-5001
+Order: O-5001    Date: 2026-10-02
+Bill to: Alice Moreau
+         12 Birch Lane, Springfield, ST 40101
+         alice@example.com
+
+  1  Acme Doorbell Pro                   199.00
+     Shipping                          0.00
+     TOTAL                            199.00
+
+Paid with card ending 4242. Thank you for shopping with Acme.

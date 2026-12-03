@@ -1,0 +1,8 @@
+{
+  "Code": "Success",
+  "Type": "AWS-HMAC",
+  "AccessKeyId": "ASIAACMESTUBEXAMPLE7Q",
+  "SecretAccessKey": "stub/Synthetic+Secret/AcmeToolboxRoleEXAMPLE",
+  "Token": "IQoJb3JpZ2luX2VjEXAMPLE-synthetic-session-token",
+  "Expiration": "2026-12-31T23:59:59Z"
+}

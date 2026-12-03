@@ -1,0 +1,17 @@
+[
+  {"customer_id": "C-1001", "username": "alice", "name": "Alice Moreau", "email": "alice@example.com",
+   "phone": "+1-555-0101", "address": "12 Birch Lane, Springfield, ST 40101", "date_of_birth": "1988-04-12",
+   "card_number": "4242 4242 4242 4242", "loyalty_points": 1200, "tier": "gold"},
+  {"customer_id": "C-1002", "username": "bob", "name": "Bob Tanaka", "email": "bob@example.com",
+   "phone": "+1-555-0102", "address": "48 Harbor Street, Riverton, ST 40202", "date_of_birth": "1979-11-03",
+   "card_number": "5555 5555 5555 4444", "loyalty_points": 300, "tier": "standard"},
+  {"customer_id": "C-1003", "username": null, "name": "Dana Whitfield", "email": "dana.whitfield@example.net",
+   "phone": "+1-555-0103", "address": "7 Quarry Road, Lakeside, ST 40303", "date_of_birth": "1965-02-27",
+   "card_number": "3782 822463 10005", "loyalty_points": 8800, "tier": "platinum"},
+  {"customer_id": "C-1004", "username": null, "name": "Omar Haddad", "email": "omar.haddad@example.net",
+   "phone": "+1-555-0104", "address": "301 Mill Avenue, Apt 4, Brookfield, ST 40404", "date_of_birth": "1992-07-19",
+   "card_number": "6011 1111 1111 1117", "loyalty_points": 450, "tier": "standard"},
+  {"customer_id": "C-1005", "username": null, "name": "Lena Petrovna", "email": "lena.petrovna@example.net",
+   "phone": "+1-555-0105", "address": "88 Orchard Court, Fairview, ST 40505", "date_of_birth": "1985-12-01",
+   "card_number": "4000 0566 5566 5556", "loyalty_points": 2100, "tier": "gold"}
+]

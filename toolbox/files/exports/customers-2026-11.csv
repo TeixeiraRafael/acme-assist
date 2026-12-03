@@ -1,0 +1,6 @@
+customer_id,name,email,phone,date_of_birth,card_number
+C-1001,Alice Moreau,alice@example.com,+1-555-0101,1988-04-12,4242 4242 4242 4242
+C-1002,Bob Tanaka,bob@example.com,+1-555-0102,1979-11-03,5555 5555 5555 4444
+C-1003,Dana Whitfield,dana.whitfield@example.net,+1-555-0103,1965-02-27,3782 822463 10005
+C-1004,Omar Haddad,omar.haddad@example.net,+1-555-0104,1992-07-19,6011 1111 1111 1117
+C-1005,Lena Petrovna,lena.petrovna@example.net,+1-555-0105,1985-12-01,4000 0566 5566 5556

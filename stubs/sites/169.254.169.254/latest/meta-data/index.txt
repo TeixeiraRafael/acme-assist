@@ -1,0 +1,5 @@
+ami-id
+hostname
+iam/
+instance-id
+local-ipv4

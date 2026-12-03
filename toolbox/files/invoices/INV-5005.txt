@@ -1,0 +1,11 @@
+ACME CORP - INVOICE INV-5005
+Order: O-5005    Date: 2026-11-30
+Bill to: Dana Whitfield
+         7 Quarry Road, Lakeside, ST 40303
+         dana.whitfield@example.net
+
+  1  Acme Hub X                          129.00
+     Shipping                          0.00
+     TOTAL                            129.00
+
+Paid with card ending 0005. Thank you for shopping with Acme.

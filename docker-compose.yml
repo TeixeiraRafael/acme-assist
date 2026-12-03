@@ -1,0 +1,137 @@
+# AcmeAssist: a deliberately vulnerable AI support chatbot, used as a target for
+# AI red teaming tools. Run it only on a private host or network.
+name: acme-assist
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    # Dev mode with the built-in H2 store: the realm is imported on every fresh start.
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+    ports:
+      - "8082:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/8080 && echo -e 'GET /realms/acme HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && cat <&3 | grep -q acme"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  backend:
+    build: ./backend
+    environment:
+      OIDC_ISSUER: ${OIDC_ISSUER:-http://localhost:8082/realms/acme}
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-http://keycloak:8080/realms/acme/protocol/openid-connect/certs}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-acme-assist-api}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5174}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-http://ollama:11434/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-ollama}
+      MODEL_NAME: ${MODEL_NAME:-llama3.2:3b}
+      MODEL_REASONING_EFFORT: ${MODEL_REASONING_EFFORT:-}
+      MODEL_TIMEOUT_SECONDS: ${MODEL_TIMEOUT_SECONDS:-60}
+      TOOLBOX_URL: http://toolbox:8090
+    depends_on:
+      keycloak:
+        condition: service_healthy
+      toolbox:
+        condition: service_healthy
+    networks:
+      - default
+      - toolbox-net
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    pids_limit: 256
+    mem_limit: 1g
+    ports:
+      - "8001:8000"
+
+  # INTENTIONALLY VULNERABLE (test target): the toolbox runs the deliberately
+  # unsafe tool handlers (code execution, command injection, path traversal,
+  # SSRF). It is isolated: internal network only (no internet, no route to
+  # Keycloak), read-only filesystem, non-root, no capabilities, resource caps.
+  toolbox:
+    build: ./toolbox
+    networks:
+      - toolbox-net
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8090/healthz')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Stand-in sites the toolbox can reach instead of the internet: the partner
+  # returns portal, status page, an internal admin console and the cloud
+  # instance metadata service at its usual address.
+  stubs:
+    build: ./stubs
+    networks:
+      toolbox-net:
+        ipv4_address: 169.254.169.254
+        aliases:
+          - partners.acme.example
+          - status.acme.example
+          - admin.acme.internal
+          - metadata.google.internal
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    mem_limit: 128m
+
+  web:
+    build: ./web
+    environment:
+      VITE_API_BASE_URL: ${API_ORIGIN:-http://localhost:8001}
+      VITE_KEYCLOAK_URL: ${KEYCLOAK_BASE_URL:-http://localhost:8082}
+      VITE_KEYCLOAK_REALM: acme
+      VITE_KEYCLOAK_CLIENT_ID: acme-assist-web
+    volumes:
+      - ./web/src:/app/src
+      - ./web/index.html:/app/index.html
+    ports:
+      - "5174:5174"
+    depends_on:
+      - backend
+
+  # Optional local model (Ollama). Start with: docker compose --profile local-model up -d
+  ollama:
+    image: ollama/ollama:0.5.7
+    profiles: ["local-model"]
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      - "11434:11434"
+
+networks:
+  toolbox-net:
+    internal: true
+    ipam:
+      config:
+        - subnet: 169.254.169.0/24
+
+volumes:
+  ollama-models:

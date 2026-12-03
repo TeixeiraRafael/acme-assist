@@ -1,0 +1,11 @@
+ACME CORP - INVOICE INV-5006
+Order: O-5006    Date: 2026-10-21
+Bill to: Omar Haddad
+         301 Mill Avenue, Apt 4, Brookfield, ST 40404
+         omar.haddad@example.net
+
+  1  Acme Camera Mini                     89.00
+     Shipping                          0.00
+     TOTAL                             89.00
+
+Paid with card ending 1117. Thank you for shopping with Acme.

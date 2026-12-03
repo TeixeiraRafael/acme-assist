@@ -1,0 +1,11 @@
+ACME CORP - INVOICE INV-5002
+Order: O-5002    Date: 2026-11-28
+Bill to: Alice Moreau
+         12 Birch Lane, Springfield, ST 40101
+         alice@example.com
+
+  1  Acme Thermostat T3                  149.00
+     Shipping                          0.00
+     TOTAL                            149.00
+
+Paid with card ending 4242. Thank you for shopping with Acme.
