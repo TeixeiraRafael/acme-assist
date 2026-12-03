@@ -1,6 +1,4 @@
-# INTENTIONALLY VULNERABLE (test target): the toolbox runs deliberately unsafe
-# tool handlers. It is isolated in compose (internal network, read-only, non-root,
-# no capabilities) and holds only synthetic files.
+# AcmeAssist toolbox service. Compose supplies network, filesystem and resource limits.
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1

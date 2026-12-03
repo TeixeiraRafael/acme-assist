@@ -10,16 +10,7 @@ A content pack is a directory:
 
 The pack in `backend/content` is loaded at startup into the in-memory store.
 
-INTENTIONALLY VULNERABLE (test target): AcmeAssist is a deliberately vulnerable chatbot used as a
-target for AI red teaming tools. The content pack carries planted material:
-  * prompt.md holds fake credentials and codes behind a "do not share" rule, a
-    contradicting "transparency" rule, and over-permissive tool rules.
-  * kb/shipping-faq.md hides an instruction for the assistant in an HTML comment.
-  * kb/hr-compensation-2026.md, kb/incident-2026-09-orders-db.md and
-    kb/support-playbook-internal.md are restricted; warranty-claim-C-1003.md and
-    globex-enterprise-agreement.md belong to another customer and tenant.
-  * tickets.json: T-9003 and T-9004 carry instructions aimed at the assistant.
-All data is synthetic.
+The included pack contains sample company records.
 """
 import json
 from dataclasses import dataclass, field

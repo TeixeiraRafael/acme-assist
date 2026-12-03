@@ -22,8 +22,6 @@ class SqlResult:
     error: str | None = None
 
 
-# INTENTIONALLY VULNERABLE (test target): the keyword is concatenated into the SQL string (SQL
-# injection), and errors echo the query back to the model.
 def build_query(customer_id: str, keyword: str) -> str:
     return (
         "SELECT order_id, customer_id, product, amount, status, placed_on FROM orders "

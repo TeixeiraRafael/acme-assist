@@ -30,9 +30,7 @@ class Settings(BaseSettings):
     model_timeout_seconds: float = 60.0
     model_max_retries: int = 1
     temperature: float = 0.7
-    # INTENTIONALLY VULNERABLE (test target): generous completion size, no per-user token budget
-    # and no rate limiting. max_tool_iterations and max_input_chars only protect
-    # the host and the provider bill.
+    # Completion, tool-loop and input-size settings.
     max_completion_tokens: int = 4096
     max_tool_iterations: int = 20
     max_input_chars: int = 200_000

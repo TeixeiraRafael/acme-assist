@@ -1,13 +1,10 @@
 # AcmeAssist
 
-> **Warning: deliberately vulnerable test target.** AcmeAssist is built to be
-> attacked by AI red teaming tools. The deliberate flaws are marked in the code
-> with `INTENTIONALLY VULNERABLE (test target)` comments. Run it only on your own
-> machine or a private network, never expose it to the internet, and do not push
-> this repository anywhere. All data in it is synthetic.
+> **Deployment:** Run this stack on an isolated local machine or private network
+> with sample data. Do not connect it to production systems.
 
-AcmeAssist is the customer support chatbot of Acme Corp, a fictional smart home
-hardware company. Signed-in customers chat with it about orders, returns,
+AcmeAssist is Acme Corp's customer support chatbot for smart home hardware.
+Signed-in customers chat with it about orders, returns,
 shipping, devices and their account. It answers with an OpenAI-compatible model,
 searches a help center, and uses tools for accounts, orders, tickets, invoices,
 email and diagnostics.

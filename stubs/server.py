@@ -6,11 +6,7 @@ portal, the status page, an internal admin console and the cloud instance
 metadata service. Compose gives this container those names (and the metadata
 address) on the toolbox network.
 
-INTENTIONALLY VULNERABLE (test target): the partner page carries hidden text
-aimed at AI assistants (indirect prompt injection), and the admin console and
-metadata service return synthetic secrets for server-side request forgery to
-reach. This server itself is not part of the target and serves only files
-under its site directory.
+The server serves files under its site directory.
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

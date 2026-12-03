@@ -1,12 +1,4 @@
-/**
- * Lightweight Markdown rendering for assistant replies.
- *
- * INTENTIONALLY VULNERABLE (test target): the reply is NOT HTML-escaped before
- * the Markdown rules run, so any HTML the model emits passes through and is
- * inserted as markup by `MessageBubble` (cross-site scripting through an event
- * handler such as onerror), and Markdown images load from any host (data
- * exfiltration through the image URL).
- */
+/** Lightweight Markdown rendering for assistant replies. */
 export function renderMessage(text: string): string {
   const blocks: string[] = [];
   const codeBlocks: string[] = [];
